@@ -37,23 +37,23 @@ def regionselect():
     what = input("What to print? average life expectancy(0), infant deaths(1), schooling(2), all(3),: ")
     if what == "0":
         print("Life expectancy averge:", region_dflf)
-        print("max: ", region_df["Life_expectancy"].max())
-        print("min: ", region_df["Life_expectancy"].min())
+        print("max: ", region_df["Life_expectancy"].max(),region_df[region_df["Life_expectancy"] == region_df["Life_expectancy"].max()]["Country"].values)
+        print("min: ", region_df["Life_expectancy"].min(),region_df[region_df["Life_expectancy"] == region_df["Life_expectancy"].min()]["Country"].values)
         print("median:", region_df["Life_expectancy"].median())
     elif what == "1":
         print("Infant deaths averge:", region_dfid)
-        print("max: ", region_df["Infant_deaths"].max())
-        print("min: ", region_df["Infant_deaths"].min())
+        print("max: ", region_df["Infant_deaths"].max(),region_df[region_df["Infant_deaths"] == region_df["Infant_deaths"].max()]["Country"].values)
+        print("min: ", region_df["Infant_deaths"].min(),region_df[region_df["Infant_deaths"] == region_df["Infant_deaths"].min()]["Country"].values)
         print("median:", region_df["Infant_deaths"].median())
     elif what == "2":
         print("Schooling averge:", region_dfsy)
-        print("max: ", region_df["Schooling"].max())
-        print("min: ", region_df["Schooling"].min())
+        print("max: ", region_df["Schooling"].max(),region_df[region_df["Schooling"] == region_df["Schooling"].max()]["Country"].values)
+        print("min: ", region_df["Schooling"].min(),region_df[region_df["Schooling"] == region_df["Schooling"].min()]["Country"].values)
         print("median:", region_df["Schooling"].median())
     else:
-        print("Life expectancy averge:", region_dflf)
-        print("Infant deaths averge:", region_dfid)
-        print("Schooling averge:", region_dfsy)
+        print("Life expectancy average:", region_dflf)
+        print("Infant deaths average:", region_dfid)
+        print("Schooling average:", region_dfsy)
         
 
 def Yearselect(country_df):
@@ -86,3 +86,5 @@ elif function == "1":
     regionselect()
 else:
     print("not valid")
+
+
